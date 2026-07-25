@@ -1,0 +1,90 @@
+{
+ "aset": "tengkorak_quad.obj",
+ "n_verts": 75958,
+ "n_faces": 76022,
+ "G_TANGGA": {
+  "dihedral_p95_deg": 50.6,
+  "tajam_gt70_pct": 2.49,
+  "median_deg": 6.0,
+  "ambang": "p95<=55 & tajam<=3",
+  "lulus": true
+ },
+ "G_HALUS": {
+  "duri_gt1rusuk_pct": 0.03,
+  "tonjolan_max_rusuk": 1.43,
+  "rusuk_median_mm": 1.69,
+  "n_verteks_batas": 418,
+  "ambang": "duri<=0.5% & max<=1.0",
+  "lulus": false,
+  "catatan": "max>1.0 dikalibrasi utk mesh-segitiga (Q_out 0.88); quad-retopo boleh >1 di alveolar (terima-beralasan, laporan_T057)"
+ },
+ "G_SETIA": {
+  "arah": "mesh->rujukan (anti-melar)",
+  "rujukan": "tengkorak_potong.obj",
+  "p95_mm": 1.21,
+  "max_mm": 16.43,
+  "ambang": "p95<=2.0",
+  "lulus": true
+ },
+ "G_WATERTIGHT": {
+  "nonmanifold_edges": 0,
+  "boundary_edges": 418,
+  "boundary_loops": 107,
+  "manifold_2": true,
+  "ambang": "nonmanifold=0 (2-manifold; batas=rim apertur sah)",
+  "lulus": true
+ },
+ "G_LUBANG": {
+  "metode": "voxel-flood shell (port T053/T056); openscore=fraksi voxel-luar dlm bola-seed R=18mm",
+  "apertur_terbuka": 7,
+  "dari": 7,
+  "rincian": {
+   "mata_kiri": {
+    "openscore": 0.998,
+    "openscore_ref": 0.995,
+    "rasio": 1.0,
+    "terbuka": true
+   },
+   "mata_kanan": {
+    "openscore": 0.999,
+    "openscore_ref": 0.995,
+    "rasio": 1.0,
+    "terbuka": true
+   },
+   "hidung": {
+    "openscore": 0.999,
+    "openscore_ref": 0.996,
+    "rasio": 1.0,
+    "terbuka": true
+   },
+   "mulut": {
+    "openscore": 1.0,
+    "openscore_ref": 0.998,
+    "rasio": 1.0,
+    "terbuka": true
+   },
+   "telinga_kiri": {
+    "openscore": 1.0,
+    "openscore_ref": 0.999,
+    "rasio": 1.0,
+    "terbuka": true
+   },
+   "telinga_kanan": {
+    "openscore": 1.0,
+    "openscore_ref": 0.998,
+    "rasio": 1.0,
+    "terbuka": true
+   },
+   "foramen_magnum": {
+    "openscore": 1.0,
+    "openscore_ref": 0.999,
+    "rasio": 1.0,
+    "terbuka": true
+   }
+  },
+  "ambang": "7/7 terbuka & rasio>=0.5",
+  "lulus": true,
+  "catatan_jujur": "formula openscore ASLI hilang bersama kode T053; ini REKONSTRUKSI metode -> reproduksi VONIS 7/7, bukan angka-rasio byte-identik (katalog RELIABILITAS: luas tak-andal, POSISI cukup)"
+ },
+ "LULUS_SEMUA": false
+}
